@@ -10,4 +10,5 @@ ray[serve]>=2.40
 pyyaml
 pytest
 httpx
+prometheus-client
 matplotlib
