@@ -1,0 +1,324 @@
+{
+  "machine": "Intel Core i3-1115G4 (2 cores / 4 threads, 3.0 GHz), 7.5 GiB RAM, Linux, Python 3.13.14; client and server on the same machine",
+  "server_1_worker": {
+    "cmd": "ETA_MODEL=data/eta_v1.joblib uvicorn eta_app:app --app-dir partA --port 8000",
+    "sweep": [
+      {
+        "concurrency": 1,
+        "requests": 1297,
+        "rps": 324.2,
+        "p50_ms": 2.9,
+        "p95_ms": 3.9,
+        "p99_ms": 4.8,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 1297
+        }
+      },
+      {
+        "concurrency": 2,
+        "requests": 1713,
+        "rps": 428.2,
+        "p50_ms": 4.5,
+        "p95_ms": 5.7,
+        "p99_ms": 8.0,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 1713
+        }
+      },
+      {
+        "concurrency": 4,
+        "requests": 1644,
+        "rps": 411.0,
+        "p50_ms": 9.1,
+        "p95_ms": 13.6,
+        "p99_ms": 23.8,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 1644
+        }
+      },
+      {
+        "concurrency": 8,
+        "requests": 1947,
+        "rps": 486.8,
+        "p50_ms": 16.1,
+        "p95_ms": 18.6,
+        "p99_ms": 21.8,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 1947
+        }
+      },
+      {
+        "concurrency": 16,
+        "requests": 1937,
+        "rps": 484.2,
+        "p50_ms": 33.0,
+        "p95_ms": 38.6,
+        "p99_ms": 41.5,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 1937
+        }
+      }
+    ],
+    "sweep_repeat": [
+      {
+        "concurrency": 1,
+        "requests": 1356,
+        "rps": 339.0,
+        "p50_ms": 2.9,
+        "p95_ms": 3.3,
+        "p99_ms": 3.8,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 1356
+        }
+      },
+      {
+        "concurrency": 2,
+        "requests": 1709,
+        "rps": 427.2,
+        "p50_ms": 4.5,
+        "p95_ms": 5.8,
+        "p99_ms": 8.6,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 1709
+        }
+      },
+      {
+        "concurrency": 4,
+        "requests": 1782,
+        "rps": 445.5,
+        "p50_ms": 8.8,
+        "p95_ms": 10.4,
+        "p99_ms": 14.5,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 1782
+        }
+      },
+      {
+        "concurrency": 8,
+        "requests": 1934,
+        "rps": 483.5,
+        "p50_ms": 16.2,
+        "p95_ms": 18.6,
+        "p99_ms": 21.6,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 1934
+        }
+      },
+      {
+        "concurrency": 16,
+        "requests": 1950,
+        "rps": 487.5,
+        "p50_ms": 32.7,
+        "p95_ms": 38.8,
+        "p99_ms": 42.0,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 1950
+        }
+      }
+    ],
+    "sweep_extended": [
+      {
+        "concurrency": 24,
+        "requests": 1896,
+        "rps": 474.0,
+        "p50_ms": 50.0,
+        "p95_ms": 58.8,
+        "p99_ms": 99.8,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 1896
+        }
+      },
+      {
+        "concurrency": 32,
+        "requests": 1914,
+        "rps": 478.5,
+        "p50_ms": 66.5,
+        "p95_ms": 75.5,
+        "p99_ms": 82.0,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 1914
+        }
+      },
+      {
+        "concurrency": 48,
+        "requests": 1876,
+        "rps": 469.0,
+        "p50_ms": 100.2,
+        "p95_ms": 151.2,
+        "p99_ms": 172.4,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 1876
+        }
+      }
+    ]
+  },
+  "batch_cost_concurrency_1": {
+    "batch_1": {
+      "concurrency": 1,
+      "requests": 1370,
+      "rps": 342.5,
+      "p50_ms": 2.9,
+      "p95_ms": 3.2,
+      "p99_ms": 3.8,
+      "errors": 0,
+      "replicas": 1,
+      "versions": {
+        "v1": 1370
+      },
+      "ms_per_row_from_rps": 2.9197,
+      "ms_per_row_from_p50": 2.9
+    },
+    "batch_100": {
+      "concurrency": 1,
+      "requests": 1078,
+      "rps": 269.5,
+      "p50_ms": 3.6,
+      "p95_ms": 4.3,
+      "p99_ms": 5.9,
+      "errors": 0,
+      "replicas": 1,
+      "versions": {
+        "v1": 1078
+      },
+      "ms_per_row_from_rps": 0.0371,
+      "ms_per_row_from_p50": 0.036
+    }
+  },
+  "server_2_workers": {
+    "cmd": "ETA_MODEL=data/eta_v1.joblib uvicorn eta_app:app --app-dir partA --port 8000 --workers 2",
+    "sweep": [
+      {
+        "concurrency": 1,
+        "requests": 1387,
+        "rps": 346.8,
+        "p50_ms": 2.9,
+        "p95_ms": 3.2,
+        "p99_ms": 3.4,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 1387
+        }
+      },
+      {
+        "concurrency": 2,
+        "requests": 2174,
+        "rps": 543.5,
+        "p50_ms": 3.6,
+        "p95_ms": 4.5,
+        "p99_ms": 5.0,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 2174
+        }
+      },
+      {
+        "concurrency": 4,
+        "requests": 2479,
+        "rps": 619.8,
+        "p50_ms": 7.3,
+        "p95_ms": 9.6,
+        "p99_ms": 11.1,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 2479
+        }
+      },
+      {
+        "concurrency": 8,
+        "requests": 2591,
+        "rps": 647.8,
+        "p50_ms": 13.4,
+        "p95_ms": 20.9,
+        "p99_ms": 27.4,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 2591
+        }
+      },
+      {
+        "concurrency": 16,
+        "requests": 2840,
+        "rps": 710.0,
+        "p50_ms": 23.1,
+        "p95_ms": 34.8,
+        "p99_ms": 40.8,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 2840
+        }
+      },
+      {
+        "concurrency": 32,
+        "requests": 2907,
+        "rps": 726.8,
+        "p50_ms": 43.3,
+        "p95_ms": 56.5,
+        "p99_ms": 71.8,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 2907
+        }
+      }
+    ],
+    "two_clients_c16_each": [
+      {
+        "concurrency": 16,
+        "requests": 2158,
+        "rps": 359.7,
+        "p50_ms": 44.0,
+        "p95_ms": 55.4,
+        "p99_ms": 65.3,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 2158
+        }
+      },
+      {
+        "concurrency": 16,
+        "requests": 2097,
+        "rps": 349.5,
+        "p50_ms": 45.4,
+        "p95_ms": 58.0,
+        "p99_ms": 69.2,
+        "errors": 0,
+        "replicas": 1,
+        "versions": {
+          "v1": 2097
+        }
+      }
+    ]
+  }
+}

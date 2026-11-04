@@ -1,0 +1,67 @@
+[
+  {
+    "concurrency": 1,
+    "requests": 1297,
+    "rps": 324.2,
+    "p50_ms": 2.9,
+    "p95_ms": 3.9,
+    "p99_ms": 4.8,
+    "errors": 0,
+    "replicas": 1,
+    "versions": {
+      "v1": 1297
+    }
+  },
+  {
+    "concurrency": 2,
+    "requests": 1713,
+    "rps": 428.2,
+    "p50_ms": 4.5,
+    "p95_ms": 5.7,
+    "p99_ms": 8.0,
+    "errors": 0,
+    "replicas": 1,
+    "versions": {
+      "v1": 1713
+    }
+  },
+  {
+    "concurrency": 4,
+    "requests": 1644,
+    "rps": 411.0,
+    "p50_ms": 9.1,
+    "p95_ms": 13.6,
+    "p99_ms": 23.8,
+    "errors": 0,
+    "replicas": 1,
+    "versions": {
+      "v1": 1644
+    }
+  },
+  {
+    "concurrency": 8,
+    "requests": 1947,
+    "rps": 486.8,
+    "p50_ms": 16.1,
+    "p95_ms": 18.6,
+    "p99_ms": 21.8,
+    "errors": 0,
+    "replicas": 1,
+    "versions": {
+      "v1": 1947
+    }
+  },
+  {
+    "concurrency": 16,
+    "requests": 1937,
+    "rps": 484.2,
+    "p50_ms": 33.0,
+    "p95_ms": 38.6,
+    "p99_ms": 41.5,
+    "errors": 0,
+    "replicas": 1,
+    "versions": {
+      "v1": 1937
+    }
+  }
+]
