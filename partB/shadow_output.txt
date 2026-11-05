@@ -1,0 +1,33 @@
+shadow: same 200 single-row requests from data/eta_fresh.csv to prod (:5101) and candidate (:5102)
+servers: mlflow models serve -m models:/eta-model@prod -p 5101 / models:/eta-model@candidate -p 5102 --env-manager local
+{
+  "requests_per_server": 200,
+  "versions": {
+    "prod": [
+      "v1"
+    ],
+    "candidate": [
+      "v2"
+    ]
+  },
+  "mean_abs_diff_min": 9.48,
+  "pct_diff_gt_10min": 35.0,
+  "max_abs_diff_min": 51.7,
+  "p95_ms": {
+    "prod": 5.1,
+    "candidate": 4.9
+  },
+  "p50_ms": {
+    "prod": 4.4,
+    "candidate": 4.4
+  },
+  "mae_vs_truth_min": {
+    "prod": 11.42,
+    "candidate": 6.11
+  }
+}
+
+alias experiment on the running :5101 server
+  prod alias -> version 1 | :5101 answers v1
+  moved prod alias -> version 2 | :5101 still answers v1
+  restored prod alias -> version 1

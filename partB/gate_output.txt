@@ -1,0 +1,113 @@
+promotion_gate(default thresholds)
+{
+  "criteria": {
+    "mae_gain": {
+      "prod": 11.955,
+      "cand": 6.105,
+      "rel_gain": 0.4893,
+      "min": 0.03,
+      "pass": true
+    },
+    "p95_latency": {
+      "cand_ms": 1.635,
+      "max": 10.0,
+      "pass": true
+    },
+    "slice_rush": {
+      "prod": 19.68,
+      "cand": 8.58,
+      "rel_regression": -0.564,
+      "max": 0.05,
+      "pass": true
+    },
+    "slice_rain": {
+      "prod": 11.623,
+      "cand": 6.285,
+      "rel_regression": -0.4593,
+      "max": 0.05,
+      "pass": true
+    }
+  },
+  "promote": true,
+  "metrics": {
+    "prod": {
+      "version": "v1",
+      "mae": 11.955,
+      "mae_rush": 19.68,
+      "mae_rain": 11.623,
+      "p95_ms": 1.537,
+      "n": 2000,
+      "n_rush": 571,
+      "n_rain": 994
+    },
+    "candidate": {
+      "version": "v2",
+      "mae": 6.105,
+      "mae_rush": 8.58,
+      "mae_rain": 6.285,
+      "p95_ms": 1.635,
+      "n": 2000,
+      "n_rush": 571,
+      "n_rain": 994
+    }
+  },
+  "thresholds": {}
+}
+
+promotion_gate(min_rel_gain=0.6)
+{
+  "criteria": {
+    "mae_gain": {
+      "prod": 11.955,
+      "cand": 6.105,
+      "rel_gain": 0.4893,
+      "min": 0.6,
+      "pass": false
+    },
+    "p95_latency": {
+      "cand_ms": 1.464,
+      "max": 10.0,
+      "pass": true
+    },
+    "slice_rush": {
+      "prod": 19.68,
+      "cand": 8.58,
+      "rel_regression": -0.564,
+      "max": 0.05,
+      "pass": true
+    },
+    "slice_rain": {
+      "prod": 11.623,
+      "cand": 6.285,
+      "rel_regression": -0.4593,
+      "max": 0.05,
+      "pass": true
+    }
+  },
+  "promote": false,
+  "metrics": {
+    "prod": {
+      "version": "v1",
+      "mae": 11.955,
+      "mae_rush": 19.68,
+      "mae_rain": 11.623,
+      "p95_ms": 1.395,
+      "n": 2000,
+      "n_rush": 571,
+      "n_rain": 994
+    },
+    "candidate": {
+      "version": "v2",
+      "mae": 6.105,
+      "mae_rush": 8.58,
+      "mae_rain": 6.285,
+      "p95_ms": 1.464,
+      "n": 2000,
+      "n_rush": 571,
+      "n_rain": 994
+    }
+  },
+  "thresholds": {
+    "min_rel_gain": 0.6
+  }
+}
