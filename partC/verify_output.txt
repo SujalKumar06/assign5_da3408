@@ -1,0 +1,39 @@
+
+=== setup
+  ray cluster resources: {'CPU': 2.0, 'memory': 2564068148.0}
+  CPU budget at max scale: 2 x 0.25 (prod) + 3 x 0.25 (candidate) + 0.25 (router) = 1.5 CPU
+  candidate autoscaling_config: {"min_replicas": 1, "max_replicas": 3, "initial_replicas": 1, "target_ongoing_requests": 2, "upscale_delay_s": 3, "downscale_delay_s": 30, "metrics_interval_s": 1, "look_back_period_s": 5}
+  deployed build(weight=0.2) in 5.2s
+  replicas: {'EtaModelV1': {'RUNNING': 2}, 'EtaModelV2': {'RUNNING': 1}, 'Router': {'RUNNING': 1}}
+
+=== (a) share of 1000 distinct customers routed to the candidate, weight = 0.2
+  v1: 780  v2: 220  -> share 0.220  (allowed 0.16 - 0.24; binomial sd at n=1000 is 0.013)
+  replicas that answered: v1 x 2, v2 x 1
+  PASS
+
+=== (b) 200 customers ask again (different delivery rows this time)
+  200 customers (43 on v2): 0 changed arm
+  PASS
+
+=== (c) delete the app, redeploy the identical app, ask the same 200 customers
+  app deleted; applications now: []
+  deployed build(weight=0.2) in 6.2s
+  replica ids before: ['ny7qrghq', 'owb94hy8', 'x89c9sag']
+  replica ids after : ['h1imyene', 'oi2fxul1', 'wib8o42e']  (new replicas, same routing)
+  200 customers: 0 changed arm
+  PASS
+
+=== (d) raise the weight 0.2 -> 0.5 and route all 1000 customers again
+  deployed build(weight=0.5) in 7.1s
+  share on v2: 0.220 -> 0.548;  v1 -> v2: 328 customers;  v2 -> v1: 0 customers
+  transitions: {'v2->v2': 220, 'v1->v1': 452, 'v1->v2': 328}
+  PASS
+
+=== (e) header override X-Beta: 1 for 50 customers whose normal arm is v1
+  without header: {'v1': 50}   with X-Beta: 1: {'v2': 50}
+  PASS
+
+=== summary
+  replicas: {'EtaModelV1': {'RUNNING': 2}, 'EtaModelV2': {'RUNNING': 1}, 'Router': {'RUNNING': 1}}
+  all five checks passed
+(raylet) Task ServeController.graceful_shutdown failed. There are infinite retries remaining, so the task will be retried. Error: The actor is dead because it was killed by `ray.kill`.
