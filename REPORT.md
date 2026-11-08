@@ -1,4 +1,4 @@
-# Module 4 Assignment 5: SwiftParcel ETA service
+# Module 4 Assignment 5: SwiftParcel ETA service (REPORT)
 
 Machine: Intel Core i3-1115G4 @ 3.0 GHz (2 cores / 4 threads), 7.5 GiB RAM, Linux, Python 3.13.14
 (fastapi 0.138, scikit-learn 1.9.0, mlflow 3.15.1, ray 2.58.0). The load generator ran on the same machine as the server.
@@ -9,18 +9,18 @@ Models: v1 Ridge (fresh-data MAE 11.95 min), v2 GradientBoosting (6.10 min).
 
 **A3.1** v1 on 1 uvicorn worker, batch 1, 4 s per level (`partA/loadtest_results.json`; all runs in `partA/results/loadtest_all.json`).
 
-| concurrency | rps | p50 ms | p95 ms | p99 ms | errors | N/X ms (Little) |
-|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 324.2 | 2.9 | 3.9 | 4.8 | 0 | 3.1 |
-| 2 | 428.2 | 4.5 | 5.7 | 8.0 | 0 | 4.7 |
-| 4 | 411.0 | 9.1 | 13.6 | 23.8 | 0 | 9.7 |
-| 8 | 486.8 | 16.1 | 18.6 | 21.8 | 0 | 16.4 |
-| 16 | 484.2 | 33.0 | 38.6 | 41.5 | 0 | 33.0 |
+| concurrency | rps | p50 ms | p95 ms | p99 ms | errors |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 324.2 | 2.9 | 3.9 | 4.8 | 0 |
+| 2 | 428.2 | 4.5 | 5.7 | 8.0 | 0 |
+| 4 | 411.0 | 9.1 | 13.6 | 23.8 | 0 |
+| 8 | 486.8 | 16.1 | 18.6 | 21.8 | 0 |
+| 16 | 484.2 | 33.0 | 38.6 | 41.5 | 0 |
 
 **A3.2** Throughput stops growing at about 480 rps. It is already 428 rps at 2 clients and stays flat from 8 clients on, so
 the service saturates at about 2 concurrent clients. After that, more clients do not give more throughput; the requests just
 wait in a queue, so latency grows with the number of clients. p95 stays under 80 ms up to about 32 clients (75.5 ms at 32)
-and goes over it at 48 (151 ms). So the capacity under the SLO is about 475 rps.
+and goes over it at 48 (151 ms; extra runs in `partA/results/loadtest_all.json`). So the capacity under the SLO is about 475 rps.
 
 **A3.3** Batch 1: 2.92 ms/row. Batch 100: 0.037 ms/row (~79× cheaper). The cost is a fixed per-request overhead (HTTP,
 JSON, validation, DataFrame, and a `predict` call that takes ~0.5 ms for 1 or 100 rows). Each extra row adds only ~7 µs.
